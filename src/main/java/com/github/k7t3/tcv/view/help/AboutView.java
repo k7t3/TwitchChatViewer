@@ -73,7 +73,7 @@ public class AboutView implements FxmlView<AboutViewModel>, Initializable, AutoC
         copyrightLabel.getStyleClass().addAll(Styles.TEXT_SMALL);
         versionLabel.getStyleClass().addAll(Styles.TEXT_SMALL);
 
-        versionLabel.setText(Version.of().toString());
+        versionLabel.setText(Version.displayVersion());
     }
 
     @FXML

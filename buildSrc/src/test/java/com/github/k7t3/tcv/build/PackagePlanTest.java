@@ -69,7 +69,6 @@ class PackagePlanTest {
         var input = input(platform, false); var output = directory.resolve("native output");
         var args = PackagePlan.arguments(input, output);
         assertThat(args).containsSequence("--type", type).containsSequence("--app-version", "2.3.4")
-                .containsSequence("--java-options", "-Dapp.version=2.3.4-beta.2+42")
                 .containsSequence("--input", input.inputDirectory().toString()).containsSequence("--dest", output.toString())
                 .containsSequence("--main-jar", "tcv-2.3.4-beta.2+42.jar")
                 .containsSequence("--icon", input.projectRoot().resolve("src/main/resources/icons").resolve(icon).toString())

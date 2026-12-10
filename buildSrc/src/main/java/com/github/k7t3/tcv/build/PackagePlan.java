@@ -91,7 +91,6 @@ public final class PackagePlan {
                 "--module-path", input.moduleDirectory().toString(), "--add-modules", String.join(",", modules(String.join(",", input.modules()), List.of())),
                 "--input", input.inputDirectory().toString(), "--main-jar", input.mainJar(), "--main-class", input.mainClass(),
                 "--add-launcher", "Twitch Key Storage=" + input.inputDirectory().resolve("key-storage.properties"),
-                "--java-options", "-Dapp.version=" + input.fullVersion(),
                 "--java-options", "--enable-native-access=javafx.graphics,ALL-UNNAMED", "--icon", icon(input).toString()));
         if (input.platform() == Platform.MAC) args.addAll(List.of("--mac-package-identifier", "TwitchChatViewer"));
         if (!input.appImage()) {

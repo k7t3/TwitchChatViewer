@@ -15,6 +15,14 @@ group = 'io.github.k7t3'
 version = project.findProperty("app.version") ?: '1.0.0-dev'
 PackagePlan.nativeVersion(version.toString())
 
+tasks.named('processResources') {
+    def appVersion = project.version.toString()
+    inputs.property('appVersion', appVersion)
+    filesMatching('com/github/k7t3/tcv/app/core/version.txt') {
+        expand(appVersion: appVersion)
+    }
+}
+
 repositories {
     mavenCentral()
 }
@@ -188,6 +196,7 @@ abstract class ProductionClasspathProvider implements CommandLineArgumentProvide
 }
 
 test {
+    systemProperty("tcv.test.expectedVersion", project.version.toString())
     def headlessMode = !project.hasProperty('headless') || project.headless == 'true'
     // GUI の toolkit とウィンドウの状態をテストクラス間で共有しない。
     forkEvery = headlessMode ? 0 : 1
